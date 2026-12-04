@@ -1,0 +1,58 @@
+---
+// A pulli kolam drawn from a diamond grid of dots: interlocking loops
+// around each dot, a rounded frame and four petals. It draws itself once
+// on page load (skipped when the visitor prefers reduced motion).
+interface Props { size?: number; animate?: boolean; label?: string; class?: string }
+const { size = 3, animate = true, label = '', class: cls = '' } = Astro.props;
+
+const s = 36;               // spacing between dots
+const n = size;             // dots from centre to tip
+const r = s * 0.6;          // loop radius: neighbours overlap, diagonals don't
+const ext = (n + 1.9) * s;  // half-width of the drawing
+
+const dots: { x: number; y: number; ring: number }[] = [];
+for (let i = -n; i <= n; i++) {
+  for (let j = -n; j <= n; j++) {
+    if (Math.abs(i) + Math.abs(j) <= n) dots.push({ x: j * s, y: i * s, ring: Math.abs(i) + Math.abs(j) });
+  }
+}
+
+// Rounded diamond frame around the whole grid.
+const f = (n + 0.95) * s;   // tip distance
+const c = s * 0.55;         // corner rounding
+const frame = `M ${-c} ${-f + c} Q 0 ${-f} ${c} ${-f + c} L ${f - c} ${-c} Q ${f} 0 ${f - c} ${c} L ${c} ${f - c} Q 0 ${f} ${-c} ${f - c} L ${-f + c} ${c} Q ${-f} 0 ${-f + c} ${-c} Z`;
+
+// A petal loop pointing outward from each tip.
+const petal = (rot: number) => {
+  const a = f - c * 0.4, b = f + s * 0.85;
+  return { d: `M 0 ${-a} C ${s * 0.55} ${-a - s * 0.35} ${s * 0.4} ${-b} 0 ${-b} C ${-s * 0.4} ${-b} ${-s * 0.55} ${-a - s * 0.35} 0 ${-a}`, rot, tipY: -b - s * 0.35 };
+};
+const petals = [0, 90, 180, 270].map(petal);
+const maxRing = n;
+---
+<svg
+  class={`kolam ${animate ? 'is-animated' : ''} ${cls}`}
+  viewBox={`${-ext} ${-ext} ${ext * 2} ${ext * 2}`}
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+>
+  <g class="kolam-lines" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    {dots.map((d) => (
+      <circle cx={d.x} cy={d.y} r={r} pathLength="1" style={`--d:${0.35 + d.ring * 0.28}s`} />
+    ))}
+    <path d={frame} pathLength="1" style={`--d:${0.35 + (maxRing + 1) * 0.28}s`} />
+    {petals.map((p) => (
+      <path d={p.d} transform={`rotate(${p.rot})`} pathLength="1" style={`--d:${0.6 + (maxRing + 1.6) * 0.28}s`} />
+    ))}
+  </g>
+  <g class="kolam-dots">
+    {dots.map((d) => (
+      <circle cx={d.x} cy={d.y} r={s * 0.07} style={`--d:${d.ring * 0.06}s`} />
+    ))}
+    {petals.map((p) => (
+      <circle cx="0" cy={p.tipY} r={s * 0.07} transform={`rotate(${p.rot})`} style={`--d:${0.4}s`} />
+    ))}
+  </g>
+</svg>

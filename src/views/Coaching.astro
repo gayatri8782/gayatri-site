@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import GuideBand from '../components/GuideBand.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+---
+<Base lang={lang} title={s.coachingTitle} path="/coaching/" current="coaching">
+  <header class="page-head">
+    <div class="wrap"><div><h1>{s.coachingTitle}</h1><p>{s.coachingIntro}</p></div></div>
+  </header>
+  <section class="band">
+    <div class="wrap">
+      <div class="panel-grid">
+        <div class="panel"><h2>{s.coachingParents}</h2><p>{s.coachingParentsText}</p></div>
+        <div class="panel"><h2>{s.coachingCouples}</h2><p>{s.coachingCouplesText}</p></div>
+      </div>
+      <p class="note">{s.coachingNote}</p>
+    </div>
+  </section>
+  <GuideBand lang={lang} />
+</Base>

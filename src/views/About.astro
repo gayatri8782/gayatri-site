@@ -1,0 +1,25 @@
+---
+import { getEntry, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import GuideBand from '../components/GuideBand.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const page = await getEntry('pages', `about-${lang}`);
+const { Content } = await render(page);
+---
+<Base lang={lang} title={page.data.title} path="/about/" current="about">
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <h1>{page.data.title}</h1>
+        {page.data.intro && <p>{page.data.intro}</p>}
+      </div>
+      <Kolam size={1} animate={false} class="is-ink seal" />
+    </div>
+  </header>
+  <div class="prose" lang={lang}><Content /></div>
+  <GuideBand lang={lang} />
+</Base>

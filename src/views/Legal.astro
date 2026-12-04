@@ -1,0 +1,48 @@
+---
+import settings from '../data/settings.json';
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; kind: 'privacy' | 'disclaimer' }
+const { lang, kind } = Astro.props;
+const s = t[lang];
+const updated = lang === 'ta' ? 'கடைசியாகப் புதுப்பிக்கப்பட்டது: டிசம்பர் 2026' : 'Last updated: December 2026';
+const e = settings.email;
+
+const text = {
+  privacy: {
+    en: [
+      ['What this site collects', 'This website does not use advertising or tracking cookies. If you join the email list, your email address is stored by the email service I use, only to send you the guide and occasional articles. If you write to me, I keep your message to reply to you.'],
+      ['How your information is used', 'I never sell or share your details. You can unsubscribe from any email with one click, or ask me to delete your details at any time.'],
+      ['Children', 'Articles may talk about children in general terms. I do not publish stories that identify a real child or family without written permission.'],
+      ['Questions', `Write to ${e} with any question about your data.`],
+    ],
+    ta: [
+      ['இந்தத் தளம் சேகரிப்பவை', 'இந்த இணையதளம் விளம்பர அல்லது கண்காணிப்பு குக்கீகளைப் பயன்படுத்துவதில்லை. மின்னஞ்சல் பட்டியலில் இணைந்தால், வழிகாட்டியையும் அவ்வப்போது கட்டுரைகளையும் அனுப்புவதற்காக மட்டுமே, உங்கள் மின்னஞ்சல் முகவரி நான் பயன்படுத்தும் மின்னஞ்சல் சேவையில் சேமிக்கப்படும். நீங்கள் எனக்கு எழுதினால், பதில் அளிப்பதற்காக உங்கள் செய்தியை வைத்திருப்பேன்.'],
+      ['உங்கள் தகவல் எவ்வாறு பயன்படுகிறது', 'உங்கள் விவரங்களை நான் யாருக்கும் விற்பதோ பகிர்வதோ இல்லை. எந்த மின்னஞ்சலிலிருந்தும் ஒரே சொடுக்கில் விலகலாம்; எப்போது வேண்டுமானாலும் உங்கள் விவரங்களை நீக்கச் சொல்லலாம்.'],
+      ['குழந்தைகள்', 'கட்டுரைகள் குழந்தைகளைப் பற்றிப் பொதுவாகப் பேசலாம். எழுத்துமூல அனுமதியின்றி, உண்மையான ஒரு குழந்தையையோ குடும்பத்தையோ அடையாளம் காட்டும் கதைகளை நான் வெளியிடுவதில்லை.'],
+      ['கேள்விகள்', `உங்கள் தகவல் குறித்த எந்தக் கேள்விக்கும் ${e} என்ற முகவரிக்கு எழுதுங்கள்.`],
+    ],
+  },
+  disclaimer: {
+    en: [
+      ['For information and support', 'The articles and guides on this site are for general education about ADHD. They are not medical, psychological or legal advice, and they are not a diagnosis.'],
+      ['Coaching is not therapy', 'Coaching helps with routines, communication and day-to-day life. It is not therapy or medical treatment. For an ADHD assessment, medication, or mental health concerns, please see a qualified doctor, psychiatrist or psychologist.'],
+      ['In an emergency', 'If you or someone in your family is in danger or crisis, contact your local emergency services or a crisis helpline straight away.'],
+      ['About my training', 'I am training as a life coach specialising in ADHD. I will describe my qualifications accurately as I complete them.'],
+    ],
+    ta: [
+      ['தகவலுக்கும் ஆதரவுக்கும்', 'இந்தத் தளத்தில் உள்ள கட்டுரைகளும் வழிகாட்டிகளும் ADHD பற்றிய பொதுவான அறிவுக்காக மட்டுமே. இவை மருத்துவ, உளவியல் அல்லது சட்ட ஆலோசனை அல்ல; நோயறிதலும் அல்ல.'],
+      ['பயிற்சி என்பது சிகிச்சை அல்ல', 'அன்றாட நடைமுறைகள், உரையாடல், வாழ்க்கை ஒழுங்கு ஆகியவற்றுக்குப் பயிற்சி (coaching) உதவுகிறது. இது சிகிச்சையோ மருத்துவமோ அல்ல. ADHD மதிப்பீடு, மருந்துகள் அல்லது மனநலக் கவலைகளுக்குத் தகுதியான மருத்துவர், மனநல மருத்துவர் அல்லது உளவியலாளரை அணுகுங்கள்.'],
+      ['அவசர நிலையில்', 'நீங்களோ உங்கள் குடும்பத்தில் ஒருவரோ ஆபத்தில் அல்லது நெருக்கடியில் இருந்தால், உடனே உங்கள் பகுதியின் அவசர சேவைகளையோ நெருக்கடி உதவி எண்ணையோ தொடர்பு கொள்ளுங்கள்.'],
+      ['என் பயிற்சி பற்றி', 'ADHD-யில் சிறப்புக் கவனம் செலுத்தும் வாழ்க்கைப் பயிற்சியாளராக நான் பயிற்சி பெற்று வருகிறேன். தகுதிகளை நிறைவு செய்யும்போது அவற்றைத் துல்லியமாகக் குறிப்பிடுவேன்.'],
+    ],
+  },
+};
+const title = kind === 'privacy' ? s.privacy : s.disclaimer;
+---
+<Base lang={lang} title={title} path={`/${kind}/`}>
+  <header class="page-head"><div class="wrap"><div><h1>{title}</h1><p>{updated}</p></div></div></header>
+  <div class="prose" lang={lang}>
+    {text[kind][lang].map(([h, p]) => (<><h2>{h}</h2><p>{p}</p></>))}
+  </div>
+</Base>

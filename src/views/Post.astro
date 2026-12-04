@@ -1,0 +1,44 @@
+---
+import { render, getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import GuideBand from '../components/GuideBand.astro';
+import { t, topicNames, formatDate, readingMinutes, localPath, postSlug, postLang, url, type Lang } from '../i18n';
+interface Props { post: any; lang: Lang }
+const { post, lang } = Astro.props;
+const s = t[lang];
+const { Content } = await render(post);
+const slug = postSlug(post);
+// If the same article exists in the other language (same web address), the language switch goes straight to it.
+const twin = (await getCollection('blog', (p: any) => !p.data.draft && postLang(p) !== lang && postSlug(p) === slug))[0];
+const otherLangPath = twin ? `/blog/${slug}/` : '/blog/';
+const cover = post.data.cover ? (post.data.cover.startsWith('/') ? url(post.data.cover) : post.data.cover) : null;
+---
+<Base lang={lang} title={post.data.title} description={post.data.description} path={`/blog/${slug}/`} otherLangPath={otherLangPath} current="blog">
+  <article>
+    <header class="article-head">
+      <div class="wrap">
+        <span class="tag">{topicNames[post.data.topic]?.[lang]}</span>
+        <h1>{post.data.title}</h1>
+        {post.data.description && <p class="lede">{post.data.description}</p>}
+        <p class="post-meta" style="margin-top:1rem">
+          <span><time datetime={post.data.date.toISOString().slice(0, 10)}>{formatDate(post.data.date, lang)}</time></span>
+          <span>{readingMinutes(post.body || '', lang)} {s.minRead}</span>
+        </p>
+      </div>
+    </header>
+    {cover && (
+      <figure class="cover"><img src={cover} alt={post.data.coverAlt || ''} loading="eager" /></figure>
+    )}
+    <div class="prose" lang={lang}>
+      <Content />
+    </div>
+    <div class="article-end">
+      <div style="text-align:center">
+        <Kolam size={1} animate={false} class="is-ink end-mark" />
+        <a class="btn btn-line" href={localPath(lang, '/blog/')}>{s.backToBlog}</a>
+      </div>
+    </div>
+  </article>
+  <GuideBand lang={lang} />
+</Base>

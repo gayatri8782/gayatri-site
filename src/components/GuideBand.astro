@@ -1,0 +1,22 @@
+---
+import settings from '../data/settings.json';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const subject = lang === 'ta' ? 'இலவச வழிகாட்டி பட்டியல்' : 'Free guide list';
+const href = settings.newsletterUrl || `mailto:${settings.email}?subject=${encodeURIComponent(subject)}`;
+const external = !!settings.newsletterUrl;
+---
+<section class="guide band" aria-labelledby="guide-title">
+  <div class="wrap">
+    <div>
+      <h2 id="guide-title">{s.guideTitle}</h2>
+      <p>{s.guideText}</p>
+    </div>
+    <div class="guide-action">
+      <a class="btn btn-gold" href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener' : undefined}>{s.guideButton}</a>
+      {!external && <small>{s.guideEmailNote} <a href={`mailto:${settings.email}`}>{settings.email}</a></small>}
+    </div>
+  </div>
+</section>

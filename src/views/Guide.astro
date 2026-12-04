@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import GuideBand from '../components/GuideBand.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const inside = lang === 'ta'
+  ? ['முந்தைய இரவே தயாராகும் ஐந்து நிமிடப் பழக்கம்', 'படங்களுடன் கூடிய காலைச் சரிபார்ப்புப் பட்டியல் (அச்சிடலாம்)', 'நேரத்தைக் கண்ணுக்குத் தெரியச் செய்யும் எளிய வழிகள்', 'கோபவெடிப்பு வரும்போது சொல்லக்கூடிய சொற்கள்', 'பெற்றோருக்கான இரண்டு நிமிட அமைதிப் பயிற்சி']
+  : ['A five-minute night-before routine', 'A picture checklist for mornings, ready to print', 'Simple ways to make time visible', 'Words to use when a meltdown starts', 'A two-minute calm-down for parents'];
+const insideTitle = lang === 'ta' ? 'வழிகாட்டியில் இடம்பெறுபவை' : 'What’s inside';
+---
+<Base lang={lang} title={s.guideTitle} path="/guide/" current="guide">
+  <header class="page-head">
+    <div class="wrap">
+      <div>
+        <h1>{s.guideTitle}</h1>
+        <p>{s.guideText}</p>
+      </div>
+      <Kolam size={1} animate={false} class="is-ink seal" />
+    </div>
+  </header>
+  <section class="band">
+    <div class="wrap" style="max-width:40rem">
+      <h2>{insideTitle}</h2>
+      <ul class="post-list" style="border-top:1px solid var(--line)">
+        {inside.map((x) => <li style="padding:0.9rem 0;border-bottom:1px solid var(--line)">{x}</li>)}
+      </ul>
+    </div>
+  </section>
+  <GuideBand lang={lang} />
+</Base>

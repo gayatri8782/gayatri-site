@@ -1,0 +1,30 @@
+---
+import settings from '../data/settings.json';
+import Base from '../layouts/Base.astro';
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const rows = [
+  { label: s.email, href: `mailto:${settings.email}`, text: settings.email, show: !!settings.email },
+  { label: s.whatsapp, href: settings.whatsappChannel, text: settings.whatsappChannel, show: !!settings.whatsappChannel },
+  { label: s.instagram, href: settings.instagram, text: settings.instagram, show: !!settings.instagram },
+  { label: s.youtube, href: settings.youtube, text: settings.youtube, show: !!settings.youtube },
+  { label: s.facebook, href: settings.facebook, text: settings.facebook, show: !!settings.facebook },
+].filter((r) => r.show);
+---
+<Base lang={lang} title={s.contactTitle} path="/contact/" current="contact">
+  <header class="page-head">
+    <div class="wrap"><div><h1>{s.contactTitle}</h1><p>{s.contactIntro}</p></div></div>
+  </header>
+  <section class="band">
+    <div class="wrap">
+      <ul class="contact-list">
+        {rows.map((r) => (
+          <li><span>{r.label}</span><a href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noopener">{r.text.replace(/^https?:\/\/(www\.)?/, '')}</a></li>
+        ))}
+      </ul>
+      <p class="note" style="max-width:36rem">{s.footerNote}</p>
+    </div>
+  </section>
+</Base>

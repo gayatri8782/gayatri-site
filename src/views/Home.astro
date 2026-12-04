@@ -1,0 +1,70 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Kolam from '../components/Kolam.astro';
+import PostList from '../components/PostList.astro';
+import GuideBand from '../components/GuideBand.astro';
+import { t, localPath, postLang, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = t[lang];
+const posts = (await getCollection('blog', (p: any) => !p.data.draft && postLang(p) === lang))
+  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+---
+<Base lang={lang} path="/">
+  <section class="hero">
+    <div class="wrap">
+      <Kolam size={3} />
+      <h1>{s.heroTitle}</h1>
+      <p class="hero-text">{s.heroText}</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href={localPath(lang, '/blog/')}>{s.heroBlog}</a>
+        <a class="btn btn-line" href={localPath(lang, '/guide/')}>{s.heroGuide}</a>
+      </div>
+      <p class="hero-note">{s.kolamNote}</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="help-title">
+    <div class="wrap">
+      <div class="section-head"><h2 id="help-title">{s.helpTitle}</h2></div>
+      <div class="paths">
+        <div class="path">
+          <h3>{s.parentsTitle}</h3>
+          <p>{s.parentsText}</p>
+          <ul>{s.parentsTopics.map((x) => <li>{x}</li>)}</ul>
+        </div>
+        <div class="path">
+          <h3>{s.couplesTitle}</h3>
+          <p>{s.couplesText}</p>
+          <ul>{s.couplesTopics.map((x) => <li>{x}</li>)}</ul>
+        </div>
+      </div>
+      <p class="opening">{s.openingSoon} <a href={localPath(lang, '/coaching/')}>{s.nav.coaching}</a></p>
+    </div>
+  </section>
+
+  <section class="band band-mist" aria-labelledby="latest-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="latest-title">{s.latestTitle}</h2>
+        <a class="more" href={localPath(lang, '/blog/')}>{s.allArticles}</a>
+      </div>
+      <PostList posts={posts} lang={lang} />
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="about-title">
+    <div class="wrap about-teaser">
+      <Kolam size={2} animate={false} class="is-ink" />
+      <div>
+        <h2 id="about-title">{s.aboutTitle}</h2>
+        <p>{s.aboutText}</p>
+        <a class="btn btn-teal" href={localPath(lang, '/about/')}>{s.aboutMore}</a>
+      </div>
+    </div>
+  </section>
+
+  <GuideBand lang={lang} />
+</Base>

@@ -1,0 +1,25 @@
+---
+import { t, topicNames, formatDate, readingMinutes, postSlug, localPath, type Lang } from '../i18n';
+interface Props { posts: any[]; lang: Lang }
+const { posts, lang } = Astro.props;
+const s = t[lang];
+---
+{posts.length === 0 ? (
+  <p class="empty">{s.noPosts}</p>
+) : (
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li class="post-item" data-topic={p.data.topic}>
+        <div class="post-meta">
+          <span><time datetime={p.data.date.toISOString().slice(0, 10)}>{formatDate(p.data.date, lang)}</time></span>
+          <span>{readingMinutes(p.body || '', lang)} {s.minRead}</span>
+        </div>
+        <div>
+          <h3><a href={localPath(lang, `/blog/${postSlug(p)}/`)}>{p.data.title}</a></h3>
+          {p.data.description && <p>{p.data.description}</p>}
+          <span class="tag">{topicNames[p.data.topic]?.[lang]}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+)}

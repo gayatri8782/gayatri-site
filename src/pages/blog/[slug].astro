@@ -1,0 +1,11 @@
+---
+import { getCollection } from 'astro:content';
+import Post from '../../views/Post.astro';
+import { postSlug, postLang } from '../../i18n';
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (p: any) => !p.data.draft && postLang(p) === 'en');
+  return posts.map((post: any) => ({ params: { slug: postSlug(post) }, props: { post } }));
+}
+const { post } = Astro.props;
+---
+<Post post={post} lang="en" />

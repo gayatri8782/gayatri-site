@@ -1,0 +1,17 @@
+{
+  "name": "gayatri-adhd-family-coach",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource/marcellus": "^5.3.0",
+    "@fontsource/mukta-malar": "^5.3.0",
+    "@fontsource/noto-serif-tamil": "^5.3.0",
+    "astro": "^7.4.14"
+  }
+}

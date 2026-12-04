@@ -1,0 +1,98 @@
+---
+import '@fontsource/marcellus/400.css';
+import '@fontsource/mukta-malar/400.css';
+import '@fontsource/mukta-malar/500.css';
+import '@fontsource/mukta-malar/600.css';
+import '@fontsource/noto-serif-tamil/500.css';
+import '../styles/global.css';
+import { t, url, localPath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  path: string;          // path without language prefix, e.g. '/blog/'
+  current?: string;      // which nav item is active
+  otherLangPath?: string; // path for the language switch, if different
+}
+const { lang, title, description, path, current = '', otherLangPath } = Astro.props;
+const s = t[lang];
+const other: Lang = lang === 'en' ? 'ta' : 'en';
+const fullTitle = title ? `${title} | ${s.brand}, ${s.role}` : `${s.brand}, ${s.role}`;
+const desc = description || s.metaDescription;
+const nav = [
+  { key: 'blog', href: '/blog/' },
+  { key: 'about', href: '/about/' },
+  { key: 'guide', href: '/guide/' },
+  { key: 'coaching', href: '/coaching/' },
+  { key: 'contact', href: '/contact/' },
+] as const;
+const canonical = new URL(localPath(lang, path), Astro.site).toString();
+const alt = (l: Lang) => new URL(localPath(l, path), Astro.site).toString();
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={s.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={alt('en')} />
+    <link rel="alternate" hreflang="ta" href={alt('ta')} />
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <meta name="theme-color" content="#17474a" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'ta' ? 'ta_IN' : 'en_IN'} />
+  </head>
+  <body>
+    <a class="skip" href="#main">{s.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={localPath(lang, '/')}>
+          <span class="brand-name">{s.brand}</span>
+          <span class="brand-role">{s.role}</span>
+        </a>
+        <details class="menu-toggle">
+          <summary>{s.menu}</summary>
+        </details>
+        <nav class="nav" aria-label={s.menu}>
+          {nav.map((n) => (
+            <a href={localPath(lang, n.href)} aria-current={current === n.key ? 'page' : undefined}>{s.nav[n.key]}</a>
+          ))}
+          <a class="lang-switch" href={localPath(other, otherLangPath || path)} hreflang={other} lang={other} aria-label={s.otherLangLabel}>{s.otherLang}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div>
+            <div class="brand-name">{s.brand}</div>
+            <div class="brand-role">{s.role}</div>
+          </div>
+          <ul class="footer-links">
+            {nav.map((n) => (<li><a href={localPath(lang, n.href)}>{s.nav[n.key]}</a></li>))}
+            <li><a href={localPath(lang, '/privacy/')}>{s.privacy}</a></li>
+            <li><a href={localPath(lang, '/disclaimer/')}>{s.disclaimer}</a></li>
+          </ul>
+        </div>
+        <p class="footer-note">{s.footerNote}</p>
+        <p>© {year} {s.brand}</p>
+      </div>
+    </footer>
+    <script>
+      // Close the mobile menu after a link is chosen.
+      const d = document.querySelector('.menu-toggle');
+      document.querySelectorAll('.nav a').forEach((a) => a.addEventListener('click', () => d?.removeAttribute('open')));
+    </script>
+  </body>
+</html>

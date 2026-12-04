@@ -1,0 +1,200 @@
+# Pages CMS configuration: this is what Gayatri sees at https://app.pagescms.org
+media:
+  input: public/uploads
+  output: /uploads
+content:
+- name: blog-en
+  label: Blog posts in English
+  type: collection
+  path: src/content/blog/en
+  filename: '{year}-{month}-{day}-{url}.md'
+  view:
+    fields:
+    - title
+    - date
+    - topic
+    - draft
+    primary: title
+    sort:
+    - date
+    - title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: url
+    label: Web address
+    type: string
+    required: true
+    pattern:
+      regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      message: Use small English letters, numbers and hyphens, e.g. morning-routine
+    description: A few English words joined by hyphens, e.g. morning-routine. Use the same one for the English and Tamil versions
+      of a post.
+  - name: date
+    label: Date
+    type: date
+    options:
+      format: yyyy-MM-dd
+  - name: description
+    label: Short summary
+    type: text
+    description: One or two sentences. Shown in the article list and on search engines.
+  - name: topic
+    label: Topic
+    type: select
+    options:
+      values:
+      - value: understanding
+        label: Understanding ADHD
+      - value: routines
+        label: Daily routines
+      - value: wellbeing
+        label: Parent wellbeing
+      - value: relationships
+        label: ADHD and relationships
+      - value: family
+        label: Family and school
+  - name: cover
+    label: Cover image (optional)
+    type: image
+  - name: coverAlt
+    label: Describe the cover image
+    type: string
+    description: For people using screen readers, e.g. "A picture checklist stuck on a fridge".
+  - name: draft
+    label: Draft (hide from the website)
+    type: boolean
+    default: true
+  - name: body
+    label: Article
+    type: rich-text
+- name: blog-ta
+  label: Blog posts in Tamil
+  type: collection
+  path: src/content/blog/ta
+  filename: '{year}-{month}-{day}-{url}.md'
+  view:
+    fields:
+    - title
+    - date
+    - topic
+    - draft
+    primary: title
+    sort:
+    - date
+    - title
+    default:
+      sort: date
+      order: desc
+  fields:
+  - name: title
+    label: Title
+    type: string
+    required: true
+  - name: url
+    label: Web address
+    type: string
+    required: true
+    pattern:
+      regex: ^[a-z0-9]+(-[a-z0-9]+)*$
+      message: Use small English letters, numbers and hyphens, e.g. morning-routine
+    description: A few English words joined by hyphens, e.g. morning-routine. Use the same one for the English and Tamil versions
+      of a post.
+  - name: date
+    label: Date
+    type: date
+    options:
+      format: yyyy-MM-dd
+  - name: description
+    label: Short summary
+    type: text
+    description: One or two sentences. Shown in the article list and on search engines.
+  - name: topic
+    label: Topic
+    type: select
+    options:
+      values:
+      - value: understanding
+        label: Understanding ADHD
+      - value: routines
+        label: Daily routines
+      - value: wellbeing
+        label: Parent wellbeing
+      - value: relationships
+        label: ADHD and relationships
+      - value: family
+        label: Family and school
+  - name: cover
+    label: Cover image (optional)
+    type: image
+  - name: coverAlt
+    label: Describe the cover image
+    type: string
+    description: For people using screen readers, e.g. "A picture checklist stuck on a fridge".
+  - name: draft
+    label: Draft (hide from the website)
+    type: boolean
+    default: true
+  - name: body
+    label: Article
+    type: rich-text
+- name: about-en
+  label: About page (English)
+  type: file
+  path: src/content/pages/about-en.md
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+  - name: body
+    label: Page text
+    type: rich-text
+- name: about-ta
+  label: About page (Tamil)
+  type: file
+  path: src/content/pages/about-ta.md
+  fields:
+  - name: title
+    label: Page title
+    type: string
+    required: true
+  - name: intro
+    label: Introduction
+    type: text
+  - name: body
+    label: Page text
+    type: rich-text
+- name: settings
+  label: Contact details and links
+  type: file
+  path: src/data/settings.json
+  fields:
+  - name: email
+    label: Email address
+    type: string
+    required: true
+  - name: whatsappChannel
+    label: WhatsApp Channel link
+    type: string
+  - name: instagram
+    label: Instagram link
+    type: string
+  - name: youtube
+    label: YouTube link
+    type: string
+  - name: facebook
+    label: Facebook link
+    type: string
+  - name: newsletterUrl
+    label: Email list signup link
+    type: string
+    description: The signup page from MailerLite or Brevo. Until this is filled in, "Join the list" opens an email to you.
