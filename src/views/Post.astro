@@ -1,16 +1,17 @@
 ---
-import { render, getCollection } from 'astro:content';
+import { render } from 'astro:content';
+import { getPosts } from '../posts';
 import Base from '../layouts/Base.astro';
 import Kolam from '../components/Kolam.astro';
 import GuideBand from '../components/GuideBand.astro';
-import { t, topicNames, formatDate, readingMinutes, localPath, postSlug, postLang, url, type Lang } from '../i18n';
+import { t, topicNames, formatDate, readingMinutes, localPath, postSlug, url, type Lang } from '../i18n';
 interface Props { post: any; lang: Lang }
 const { post, lang } = Astro.props;
 const s = t[lang];
 const { Content } = await render(post);
 const slug = postSlug(post);
 // If the same article exists in the other language (same web address), the language switch goes straight to it.
-const twin = (await getCollection('blog', (p: any) => !p.data.draft && postLang(p) !== lang && postSlug(p) === slug))[0];
+const twin = (await getPosts(lang === 'en' ? 'ta' : 'en')).find((p) => postSlug(p) === slug);
 const otherLangPath = twin ? `/blog/${slug}/` : '/blog/';
 const cover = post.data.cover ? (post.data.cover.startsWith('/') ? url(post.data.cover) : post.data.cover) : null;
 ---

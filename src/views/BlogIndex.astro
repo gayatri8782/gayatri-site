@@ -1,14 +1,13 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../posts';
 import Base from '../layouts/Base.astro';
 import PostList from '../components/PostList.astro';
-import { t, topicNames, localPath, postLang, type Lang } from '../i18n';
+import { t, topicNames, localPath, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
 const other: Lang = lang === 'en' ? 'ta' : 'en';
-const posts = (await getCollection('blog', (p: any) => !p.data.draft && postLang(p) === lang))
-  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime());
+const posts = await getPosts(lang);
 const used = Object.keys(topicNames).filter((k) => posts.some((p: any) => p.data.topic === k));
 ---
 <Base lang={lang} title={s.blogTitle} path="/blog/" current="blog">

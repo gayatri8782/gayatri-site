@@ -1,16 +1,14 @@
 ---
-import { getCollection } from 'astro:content';
+import { getPosts } from '../posts';
 import Base from '../layouts/Base.astro';
 import Kolam from '../components/Kolam.astro';
 import PostList from '../components/PostList.astro';
 import GuideBand from '../components/GuideBand.astro';
-import { t, localPath, postLang, type Lang } from '../i18n';
+import { t, localPath, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = t[lang];
-const posts = (await getCollection('blog', (p: any) => !p.data.draft && postLang(p) === lang))
-  .sort((a: any, b: any) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
+const posts = (await getPosts(lang)).slice(0, 3);
 ---
 <Base lang={lang} path="/">
   <section class="hero">
