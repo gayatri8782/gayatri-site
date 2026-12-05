@@ -1,6 +1,6 @@
 # Gayatri | ADHD Family Coach: website
 
-A  bilingual (English and Tamil) website and blog built with [Astro](https://astro.build).
+A bilingual (English and Tamil) website and blog built with [Astro](https://astro.build).
 It is hosted free on GitHub Pages, and Gayatri edits it in her browser with [Pages CMS](https://pagescms.org).
 She never needs to touch code.
 
