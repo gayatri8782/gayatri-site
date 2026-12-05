@@ -1,12 +1,13 @@
 ---
 title: A three-step morning routine for children with ADHD
-date: 2026-12-03
-description: Fewer reminders, fewer tears, and out of the door on time. A simple routine you can start this week.
-topic: routines
 url: three-step-morning-routine
+date: 2026-12-05
+description: >-
+  Fewer reminders, fewer tears, and out of the door on time. A simple routine
+  you can start this week.
+topic: routines
 draft: false
 ---
-
 School mornings are where ADHD shows up first in many homes: lost socks, a breakfast left half-eaten, a parent repeating the same instruction for the sixth time. The good news is that mornings respond well to structure. Here is a routine in three steps.
 
 ## Step 1: Win the morning the night before
